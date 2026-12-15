@@ -1,5 +1,7 @@
 # prova_tronchi.py 
 import numpy as np
+import shapely
+import sys
 from sklearn.cluster import DBSCAN
 from scipy.optimize import least_squares
 
@@ -8,14 +10,32 @@ from lidar import Lidar
 from exploration import run_exploration
 from strategies import serpentine_strategy
 
+RUMORE = False      # False = sensore perfetto; True = rumore di 2 cm sulle distanze (cambia qui per le due prove)
+if len(sys.argv) > 1:
+    RUMORE = sys.argv[1] == "rumore"    # oppure da terminale: py prova_tronchi.py rumore
+
 # ---------- 1) simulazione (come test_exploration.py) e raccolta dei punti 
 forest = generate_forest(20, 20, n_trees=15, n_rocks=3, seed=123)
-sensor = Lidar(n_rays=360, r_max=4.0)      # con rumore: Lidar(n_rays=360, r_max=4.0, add_noise=True, noise_std=0.02)
+sensor = Lidar(n_rays=360, r_max=4.0, add_noise=RUMORE, noise_std=0.02)
+
+print("Rumore sul sensore:", "SI (2 cm)" if RUMORE else "no")
 print("Simulazione in corso (circa un minuto)...")
+
 _, _, stats = run_exploration(forest, sensor, (10.0, 10.0, 0.0), serpentine_strategy,
                               world_width=20.0, world_height=20.0, resolution=0.2,
                               window_size=8.0, inflation_radius=0.2, max_steps=300)
 scans = stats["point_cloud_history"]       # una lista: i punti colpiti in ciascuna scansione
+
+# prof ha detto i sassi non si considerano
+sassi = [g for g in forest.obstacles if len(g.exterior.coords) <= 20]
+margine_sassi = 0.01 + (0.1 if RUMORE else 0.0)      # con il rumore i punti sul bordo di un sasso si spostano un po'
+def senza_sassi(p):
+    ok = np.ones(len(p), bool)
+    for g in sassi:
+        ok &= shapely.distance(g, shapely.points(p)) > margine_sassi
+    return p[ok]
+scans = [senza_sassi(s) for s in scans]
+
 print("Scansioni:", len(scans), " punti totali:", sum(len(s) for s in scans))
 
 # ---------- 2) funzioni: raggruppare, stimare il cerchio, arco osservato 
@@ -41,8 +61,8 @@ def stima_tronchi(points, eps=0.3, min_pts=3):
     return out                                          # (x, y, raggio, arco osservato, n. punti)
 
 # ---------- 3) confronto con il bosco vero (a fine esplorazione) ----------
-veri = [(g.centroid.x, g.centroid.y, np.sqrt(g.area / np.pi), "albero" if len(g.exterior.coords) > 20 else "sasso")
-        for g in forest.obstacles]
+veri = [(g.centroid.x, g.centroid.y, np.sqrt(g.area / np.pi), "albero" )
+        for g in forest.obstacles if len(g.exterior.coords) > 20]
 
 def confronta(stime):
     print(f"{'vero (x, y, r)':22s}{'tipo':8s}{'stima (x, y, r)':22s}{'err. raggio':>12s}{'arco visto':>12s}")
