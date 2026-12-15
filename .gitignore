@@ -1,0 +1,27 @@
+# Ambiente virtuale
+venv/
+
+# File temporanei di Python
+__pycache__/
+*.pyc
+
+# Impostazioni editor e file di sistema
+.vscode/
+.DS_Store
+
+# Output generati (frame e gif dei film di esplorazione)
+output/
+
+# Presentazione per la discussione di laurea (non versionata)
+presentazione/
+
+# File generati dalla compilazione LaTeX della relazione
+relazione/*.aux
+relazione/*.log
+relazione/*.out
+relazione/*.toc
+relazione/*.lof
+relazione/*.lot
+relazione/*.bbl
+relazione/*.blg
+relazione/*.synctex.gz
