@@ -1,0 +1,37 @@
+# Esplorazione di ambienti sconosciuti: strategia basata sul contorno degli alberi
+
+Lavoro di tesi triennale (Ingegneria Informatica, UniFi) di Micol Serri,
+relatore prof. Giorgio Battistelli.
+
+## Da dove viene il codice
+
+Questa repository contiene il simulatore di esplorazione LiDAR della repository
+https://github.com/TommasoSottili/tesi-esplorazione (versione aggiornata a
+"Revisione gramaticale della relazione", commit d0cc0a0), con in più tre file miei.
+Il codice originale in `src/` non è stato modificato.
+
+Non inclusi: la cartella `relazione/` e i risultati `results/` della repository originale.
+
+## File aggiunti da me (in `src/`)
+
+- `strategia_alberi.py`: strategia nuova. Stima gli alberi come cerchi dalla nuvola di punti LiDAR,
+  tiene per ogni albero quali settori da 10° del contorno sono già visti, e sceglie la posizione
+  con punteggio = guadagno - λ·distanza (guadagno = metri di contorno non ancora visto che si
+  vedrebbero da lì; λ = 0.3). Se non ci sono posizioni utili, ripiega sulla frontiera più vicina.
+  I sassi sono esclusi (già riconosciuti dal robot reale).
+- `confronto.py`: confronto con le strategie `serpentine` e `frontier` sul contorno vero degli alberi visto.
+- `prova_tronchi.py`: prova della stima dei cerchi dai punti LiDAR, confrontata con gli alberi veri.
+
+## Come provarlo
+
+    py -m pip install -U shapely scikit-learn scipy numpy matplotlib
+    cd src
+    py strategia_alberi.py        (circa un minuto: seed 123)
+    py confronto.py 1 2 3 123     (confronto su più seed, qualche minuto)
+
+Risultato atteso per `strategia_alberi.py`: 59 decisioni, 137.4 m percorsi,
+contorno degli alberi visto 99.3%, 13 alberi completi su 15.
+
+## Stato
+
+Primi risultati su 4 seed: da confermare con più seed. Il parametro λ è ancora da calibrare.
