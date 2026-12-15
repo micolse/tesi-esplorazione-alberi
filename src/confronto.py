@@ -16,6 +16,7 @@ for seed in seeds:
     _, stats = run_exploration_alberi(forest, sensor, START, tree_gain_strategy)
     out["alberi"] = (stats["point_cloud_history"], stats["distance"])
     for nome, s in [("serpentine", serpentine_strategy), ("frontier", frontier_strategy)]:
+        forest = generate_forest(20, 20, n_trees=15, n_rocks=3, seed=seed)   # rifà il bosco e azzera il generatore casuale
         _, _, st = run_exploration(forest, sensor, START, s)
         out[nome] = (st["point_cloud_history"], st["distance"])
     for nome, (pch, dist_tot) in out.items():

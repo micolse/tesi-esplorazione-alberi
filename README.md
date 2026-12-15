@@ -28,6 +28,8 @@ Non inclusi: la cartella `relazione/` e i risultati `results/` della repository 
     cd src
     py strategia_alberi.py        (circa un minuto: seed 123)
     py confronto.py 1 2 3 123     (confronto su più seed, qualche minuto)
+    py valutazione.py 1 2 0.1             (prova rapida: 2 seed, circa 1-2 minuti)
+    py valutazione.py 1 10 0.1 0.3        (tabella del confronto su 10 seed: qualche decina di minuti)
 
 Risultato atteso per `strategia_alberi.py`: 59 decisioni, 137.4 m percorsi,
 contorno degli alberi visto 99.3%, 13 alberi completi su 15.
