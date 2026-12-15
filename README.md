@@ -21,6 +21,7 @@ Non inclusi: la cartella `relazione/` e i risultati `results/` della repository 
   I sassi sono esclusi (già riconosciuti dal robot reale).
 - `confronto.py`: confronto con le strategie `serpentine` e `frontier` sul contorno vero degli alberi visto.
 - `prova_tronchi.py`: prova della stima dei cerchi dai punti LiDAR, confrontata con gli alberi veri.
+- `valutazione.py`: riproduce le tabelle del confronto. Esegue la strategia nuova (con uno o più valori di λ), la serpentina e la strategia a frontiere su un intervallo di seed e stampa, per ogni strategia, contorno visto medio, peggior bosco, alberi completi, metri percorsi e contorno visto a 100 m e a 150 m.
 
 ## Come provarlo
 
@@ -30,10 +31,15 @@ Non inclusi: la cartella `relazione/` e i risultati `results/` della repository 
     py confronto.py 1 2 3 123     (confronto su più seed, qualche minuto)
     py valutazione.py 1 2 0.1             (prova rapida: 2 seed, circa 1-2 minuti)
     py valutazione.py 1 10 0.1 0.3        (tabella del confronto su 10 seed: qualche decina di minuti)
+    py valutazione.py 101 110 0.1 0.3 0.6 1.0 --solo-alberi    (calibrazione di lambda: circa 10-15 minuti)
 
 Risultato atteso per `strategia_alberi.py`: 59 decisioni, 137.4 m percorsi,
 contorno degli alberi visto 99.3%, 13 alberi completi su 15.
 
 ## Stato
 
-Primi risultati su 4 seed: da confermare con più seed. Il parametro λ è ancora da calibrare.
+Tabelle su 10 seed (1-10); λ = 0.1 calibrato su altri 10 seed (101-110). Nel peggiore dei boschi
+la strategia nuova arriva al 72.6% del contorno; non ne ho ancora analizzato la causa.
+La serpentina e la strategia a frontiere scelgono a caso tra celle equivalenti, quindi il loro
+risultato sullo stesso bosco può variare un po'. valutazione.py rigenera il bosco prima di ogni
+prova, quindi le prove sono riproducibili.
