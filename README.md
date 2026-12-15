@@ -17,7 +17,7 @@ Non inclusi: la cartella `relazione/` e i risultati `results/` della repository 
 - `strategia_alberi.py`: strategia nuova. Stima gli alberi come cerchi dalla nuvola di punti LiDAR,
   tiene per ogni albero quali settori da 10° del contorno sono già visti, e sceglie la posizione
   con punteggio = guadagno - λ·distanza (guadagno = metri di contorno non ancora visto che si
-  vedrebbero da lì; λ = 0.3). Se non ci sono posizioni utili, ripiega sulla frontiera più vicina.
+  vedrebbero da lì; λ = 0.1). Se non ci sono posizioni utili, ripiega sulla frontiera più vicina.
   I sassi sono esclusi (già riconosciuti dal robot reale).
 - `confronto.py`: confronto con le strategie `serpentine` e `frontier` sul contorno vero degli alberi visto.
 - `prova_tronchi.py`: prova della stima dei cerchi dai punti LiDAR, confrontata con gli alberi veri.

@@ -10,7 +10,7 @@ from pathfinding import find_path, reachable_cells_with_distance
 from strategies import compute_serpentine_rank, frontier_strategy
 
 N_BINS = 36                                   # spicchi da 10 gradi attorno a ogni albero
-PARAMS = dict(lam=0.3,                        # metri di contorno che "vale" un metro di cammino
+PARAMS = dict(lam=0.1,                        # metri di contorno che "vale" un metro di cammino
               min_gain=0.2,                   # guadagno minimo (m di contorno) per muoversi per un albero
               done_bins=35)                   # albero "completo" se vista quasi tutta la circonferenza (35/36)
 
